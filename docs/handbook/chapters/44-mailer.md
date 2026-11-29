@@ -8,21 +8,31 @@ Start it with the Mail & Internet slot of the Front Panel, or with `amade-mail`.
 
 ### Setting up an account
 
-On the first start, the Mailer opens *Mail Options* with the **Accounts** page, because it has nothing to show yet. Later it is at *Mailbox → Mail Options…*.
+On the first start, the Mailer opens *Mail Options* with the **Accounts** page and the assistant for a new account, because it has nothing to show yet. Later it is at *Mailbox → Mail Options…*.
 
 ![The Mailer asks for an account](images/44/mailer.jpg)
 
-1. Click **Add…**.
-2. Enter a name for the account, such as *Private*, your name and your e-mail address.
-3. Click **Guess settings**. The Mailer fills in the servers of the common providers from the address.
-4. Check the servers: **Incoming (IMAP)** and **Outgoing (SMTP)**, each with its port and security (*SSL/TLS* or *STARTTLS*). Your provider's help pages list them.
-5. Enter the **user name**, usually the address, and the **password**.
-6. Click **Test connection**, then **OK**.
+1. Click **Add…**. The assistant *Add Account* opens.
+2. Enter your name and your e-mail address, then click **Next**. The Mailer finds the servers of the common providers by itself.
+3. Enter your **password** and click **Connect**. The Mailer tests receiving and sending right away.
+4. When the test is fine, choose a name for the account, such as *Private*, and its **colour**, then click **Done** and **OK**.
 
 Each account gets a **colour**, which marks its mail when the inboxes are shown together. **Signature** is added below every message you write from that account.
 
-!!! tip "Gmail"
-    For Gmail, *Guess settings* chooses the sign-in with Google (OAuth2), which needs an access key of your own from Google. The simpler way is a Google **app password**: turn on 2-step verification in your Google account, create an app password at `myaccount.google.com/apppasswords`, set *Authentication* to *Password* and enter the 16 characters without spaces.
+If the Mailer does not know your provider, or the test fails, click **Set up manually…**. The full form then shows **Incoming (IMAP)** and **Outgoing (SMTP)**, each with its port and security (*SSL/TLS* or *STARTTLS*), the **user name** (usually the address) and the password. Your provider's help pages list the servers. *Guess settings* fills them in from the address again, and **Test connection** checks them.
+
+#### Gmail and other Google mailboxes
+
+Google no longer accepts your normal password in mail programs. The assistant recognises a Google mailbox, also one on your own domain with Google Workspace, and guides you to an **app password**: a separate password just for the Mailer, which you can revoke in your Google account at any time.
+
+![The assistant guides you to a Google app password](images/44/mail-app-password.jpg)
+
+1. **Open at Google** shows the page for **2-Step Verification**. Turn it on if it is not on yet; Google gives app passwords only with it.
+2. **Open app passwords** shows the page `myaccount.google.com/apppasswords`. Enter a name, such as *amadeOS Mailer*, and click *Create*.
+3. Copy the 16 characters into the field and click **Connect**. Spaces do not matter.
+
+!!! tip "Work and school accounts"
+    The administrator of a company or school account can switch off app passwords. Then ask them. The sign-in with Google in the web browser (*Authentication: OAuth2 (Google)* in the full form) still works, but needs an access key of your own from the Google Cloud console.
 
 ### Reading mail
 

@@ -117,7 +117,7 @@ for app_dir in "$ROOT_DIR"/../amade-*/ "$ROOT_DIR"/../amadeos-*/; do
         continue  # a multi-project build (amadeos-system): its modules are checked above
     fi
     # The package may be named differently (amade-game-engine makes amade-game-handbook).
-    deb="$(sed -n 's|.*distributions/\([a-z0-9-]*\)_\${project.version}.*|\1|p' "$app_dir/build.gradle" | head -n 1)"
+    deb="$(sed -n 's|.*distributions/\([a-z0-9-]*\)_\${[A-Za-z.]*}.*|\1|p' "$app_dir/build.gradle" | head -n 1)"
     deb="${deb:-$app}"
     if ! compgen -G "$CONFIG_DIR/packages.chroot/${deb}_*.deb" >/dev/null; then
         echo "[build-image] Warning: no ${deb}_*.deb in config/packages.chroot; the image will lack $app" >&2
@@ -276,6 +276,14 @@ else
 
     LB=($SUDO lb)
 
+    # trixie-updates comes from config/archives only (see debian-security.list.chroot), so live-build must not
+    # add it too. Debian's live-build calls that option --updates, Ubuntu's live-build 3.0 --volatile.
+    if lb config --help 2>&1 | grep -q -- '--updates true|false'; then
+        NO_UPDATES_SUITE=(--updates false)
+    else
+        NO_UPDATES_SUITE=(--volatile false)
+    fi
+
     "${LB[@]}" config \
         --mode debian \
         --distribution trixie \
@@ -292,7 +300,7 @@ else
         --parent-mirror-chroot http://deb.debian.org/debian \
         --parent-mirror-binary http://deb.debian.org/debian \
         --security false \
-        --updates false \
+        "${NO_UPDATES_SUITE[@]}" \
         --apt-recommends false \
         --firmware-chroot false \
         --firmware-binary false \

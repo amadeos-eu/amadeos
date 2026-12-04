@@ -103,6 +103,11 @@ firmware-realtek
 firmware-atheros
 firmware-brcm80211
 firmware-mediatek
+# Firmware for the graphics chips: AMD Radeon (amdgpu) and the rest of the nonfree firmware, which nouveau
+# needs on NVIDIA chips from Turing on ("VPR locked, but no scrubber binary" without it). Packages split off
+# in newer firmware-nonfree releases (Intel, NVIDIA) come from 020-amadeos-packages.chroot if trixie has them.
+firmware-amd-graphics
+firmware-misc-nonfree
 # Web browser: Firefox ESR (Gecko, MPL-2.0) with the five desktop languages; preconfigured
 # by /usr/share/firefox-esr/distribution/policies.json (no telemetry, Ecosia, uBlock Origin)
 firefox-esr

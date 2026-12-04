@@ -7,8 +7,9 @@
 #   3. drops every app's .deb into config/packages.chroot/ (gradlew installToAmadeOs), and the handbooks
 #   4. builds artifacts/amadeos-<version>-amd64.iso (./build.sh, uses sudo for live-build)
 #
-# The optional games of repositories.list ("# optional") are not in the image and are neither cloned nor built
-# here; their own CI releases them to apt.amadeos.eu. --all-games builds them into the image as well, and
+# The optional games of repositories.list ("# optional") are not in the image and are not built here (only
+# cloned and pulled, because the Game Developer's Handbook quotes their code); their own CI releases them to
+# apt.amadeos.eu. --all-games builds them into the image as well, and
 # buildOptionalPackages.sh builds them as packages next to the image (artifacts/optional/).
 #
 # At the end (also when a step fails) it prints how long the whole build and its longer steps took.
@@ -73,7 +74,8 @@ main() {
         local name
         while read -r name; do
             [ -d "$parent_dir/$name" ] && continue
-            is_optional "$name" && continue
+            # The optional games are cloned too, but not built: the Game Developer's Handbook
+            # (amade-game-engine) shows code from every game.
             step "Cloning $name"
             git clone "https://github.com/amadeos-eu/$name.git" "$parent_dir/$name"
         done < <(sed -e 's/#.*//' -e '/^[[:space:]]*$/d' "$root_dir/repositories.list")
@@ -139,13 +141,20 @@ main() {
         libraries+=(amade-game-engine)
     fi
 
-    step "Repositories: amadeos ${libraries[*]} ${apps[*]}"
+    # Optional games that are checked out are pulled with the rest, so the game handbook quotes their
+    # current code; they are not built.
+    local sources=() name
+    for name in "${optional[@]}"; do
+        [ -d "$parent_dir/$name/.git" ] && sources+=("$name")
+    done
+
+    step "Repositories: amadeos ${libraries[*]} ${apps[*]} ${sources[*]}"
 
     if [ "$pull" = 1 ]; then
         # Check every repository before touching any, so a dirty checkout does not leave half of
         # them pulled.
         local repo dirty=0
-        for repo in amadeos "${libraries[@]}" "${apps[@]}"; do
+        for repo in amadeos "${libraries[@]}" "${apps[@]}" "${sources[@]}"; do
             if [ -n "$(git -C "$parent_dir/$repo" status --porcelain --untracked-files=no)" ]; then
                 echo "$repo has uncommitted changes; commit or stash them, or use --no-pull" >&2
                 dirty=1
@@ -153,7 +162,7 @@ main() {
         done
         [ "$dirty" = 0 ] || return 1
         local repo_branch
-        for repo in amadeos "${libraries[@]}" "${apps[@]}"; do
+        for repo in amadeos "${libraries[@]}" "${apps[@]}" "${sources[@]}"; do
             # Repositories without the release branches yet (setup-release-branches.sh of amadeos-ci) only have main.
             repo_branch="$branch"
             git -C "$parent_dir/$repo" ls-remote --exit-code --heads origin "$branch" >/dev/null || repo_branch=main
@@ -219,7 +228,14 @@ main() {
             main) git -C "$parent_dir/$app" tag --points-at HEAD | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$' && channel=release ;;
         esac
         version=$(cd "$parent_dir/$app" && GITHUB_RUN_NUMBER=0 "$parent_dir/amadeos-ci/scripts/next-version.sh" "$channel")
-        (cd "$parent_dir/$app" && "${display_wrapper[@]}" ./gradlew "${gradle_args[@]}" -PappVersion="$version" installToAmadeOs)
+        if [ "$app" = amade-game-engine ]; then
+            # Its package is the Game Developer's Handbook, which needs every game checked out next to it:
+            # like the other handbooks, a missing one does not stop the image.
+            (cd "$parent_dir/$app" && "${display_wrapper[@]}" ./gradlew "${gradle_args[@]}" -PappVersion="$version" installToAmadeOs) \
+                || echo "[buildDistribution] Warning: amade-game-handbook could not be built; continuing without it." >&2
+        else
+            (cd "$parent_dir/$app" && "${display_wrapper[@]}" ./gradlew "${gradle_args[@]}" -PappVersion="$version" installToAmadeOs)
+        fi
     done
 
     # amade-commons carries the Application Developer's Handbook (docs/handbook), which shows code from

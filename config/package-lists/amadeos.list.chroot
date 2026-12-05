@@ -28,12 +28,17 @@ dbus
 dbus-x11
 libpam-systemd
 x11-xserver-utils
-# Settings > Accessibility: xkbset switches sticky, slow, bounce and mouse keys on and off; dmz-cursor-theme
-# has the white and black pointers in 24, 32 and 48 pixels (amadeos-settings keeps X's classic pointer as the
-# default cursor theme). Both are dependencies of amadeos-settings, listed here because the image is built with
-# them in mind.
+# Settings > Accessibility: xkbset switches sticky, slow, bounce and mouse keys on and off. Settings > Mouse offers
+# the installed cursor themes (amadeos-settings keeps X's classic pointer as the default cursor theme): DMZ white
+# and black, Adwaita (with the GTK icons), Breeze dark and light, Bibata in three colours, Oxygen in five colours
+# and the hand-drawn Comix cursors in six. All are dependencies of amadeos-settings, listed here because the
+# image is built with them in mind.
 xkbset
 dmz-cursor-theme
+breeze-cursor-theme
+bibata-cursor-theme
+oxygen-cursor-theme
+comixcursors-righthanded
 # The user's folders in the session's language (~/Dokumente, ~/Downloads ...), created at login by
 # /etc/amadeos/autostart.d/05-xdg-user-dirs of amadeos-session.
 xdg-user-dirs

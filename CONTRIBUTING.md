@@ -9,6 +9,15 @@ git clone https://github.com/amadeos-eu/amadeos.git
 cd amadeos
 ```
 
+To get every other repository of the project too (applications, games, libraries, website) in one go, next to
+`amadeos`:
+
+```bash
+scripts/clone-all.sh           # HTTPS; --ssh to clone over SSH, --dir to choose another folder, --dry-run to see the list
+```
+
+It skips the repositories that are already there and puts each new checkout on `develop`.
+
 ## Already configured environment
 
 The verified development environment is:

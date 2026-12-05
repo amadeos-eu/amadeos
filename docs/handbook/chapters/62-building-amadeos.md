@@ -29,6 +29,8 @@ cd amadeos
 
 `buildDistribution.sh` clones every repository of the distribution next to `amadeos` (the list is in `repositories.list`), builds the desktop, every application and the games of the image (Mines and Solitaire) with their tests, puts their packages into `config/packages.chroot/` and builds the image. At the end it is in `artifacts/amadeos-<version>-amd64.iso`, with its checksum next to it. The version is that of the amadeos checkout: exactly `1.0.0` on the tagged `main`, `X.Y.Z-pre.0` on `release` and `X.Y.Z-dev.0` on `develop`; `AMADEOS_VERSION=...` sets it by hand. `artifacts/amadeos-amd64.iso` links to the newest image, and an older image is deleted when a new one is built.
 
+To have every repository of the project in one go, also those the image does not need (the optional games, the website, the TV API), run `scripts/clone-all.sh` once before; it clones the missing ones next to `amadeos` and leaves existing checkouts alone (`--ssh` clones over SSH, `--dry-run` only lists them).
+
 | Option | What it does |
 |---|---|
 | `--no-clone` | Builds only what is already checked out. |

@@ -22,13 +22,23 @@ Start it with the File Manager slot of the Front Panel, which opens your home fo
 
 #### The menu on the right mouse button
 
-Click a file with the right mouse button for what you can do with it: *Open*, *View*, *Edit in Text Editor*, *Cut*, *Copy*, *Paste*, *Rename…*, *Compress…*, *Move to Trash*, *Delete Permanently…* and *Copy Path*; on an archive also *Extract Here* and *Extract To…*. If several files are selected, the commands work on all of them.
+Click a file with the right mouse button for what you can do with it: *Open*, *View*, *Edit in Text Editor*, *Cut*, *Copy*, *Paste*, *Rename…*, *Compress…*, *Move to Trash*, *Delete Permanently…*, *Copy Path* and *Properties…*; on an archive also *Extract Here* and *Extract To…*. If several files are selected, the commands work on all of them.
 
 ![The menu of two selected files](images/41/file-manager-context-menu.jpg)
 
-A folder, in the tree or in the list, offers *Open in New Window*, *Open in Two Panels*, *New Folder…* and *New File…* (made inside that folder), *Paste into Folder*, *Rename…*, *Compress…*, *Move to Trash*, *Open Terminal Here* and *Copy Path*; on a USB stick also *Unmount* and *Safely Remove*. Click the free space below the files with the right mouse button for the menu of the folder you are in: *New Folder…*, *New File…*, *Paste*, *Open Terminal Here*, *Show Hidden Files* and *Refresh*. *New File…* (++shift+f4++) asks for the name, such as `notes.txt`, and makes an empty file there; ++f4++ then opens it in the Text Editor. *Open Terminal Here* opens the Terminal in that folder. In the trash the menu offers *Restore* and *Empty Trash…*. Your home folder, the trash, the file system and USB sticks cannot be moved, renamed or deleted.
+A folder, in the tree or in the list, offers *Open in New Window*, *Open in Two Panels*, *New Folder…* and *New File…* (made inside that folder), *Paste into Folder*, *Rename…*, *Compress…*, *Move to Trash*, *Open Terminal Here*, *Copy Path* and *Properties…*; on a USB stick also *Unmount* and *Safely Remove*. Click the free space below the files with the right mouse button for the menu of the folder you are in: *New Folder…*, *New File…*, *Paste*, *Open Terminal Here*, *Show Hidden Files*, *Refresh*, *Copy Path* and *Properties…* (of the folder you are in). *New File…* (++shift+f4++) asks for the name, such as `notes.txt`, and makes an empty file there; ++f4++ then opens it in the Text Editor. *Open Terminal Here* opens the Terminal in that folder. In the trash the menu offers *Restore* and *Empty Trash…*. Your home folder, the trash, the file system and USB sticks cannot be moved, renamed or deleted.
 
 The keys work as in the menus. While the folder tree has the keyboard focus (click a folder, or ++tab++ to switch between tree and list), ++f2++, ++delete++ and ++ctrl+x++ work on the folder chosen in the tree.
+
+#### Properties of a file or folder
+
+*Properties…* (++alt+enter++) shows what the File Manager knows about the file or folder: its type, the folder it is in, its size, when it was created, last changed and last opened, who owns it, and on which kind of file system it is. For a link it shows where the link points to.
+
+![The properties of a folder](images/41/file-manager-properties.jpg)
+
+- **Folders** are added up while the window is open: the size and how many files and folders are inside. A big folder can take a while; *Stop* ends the counting and shows what was counted so far. USB sticks and other drives mounted inside the folder are not counted.
+- **Several files** selected: how many files and folders, their total size and everything inside them.
+- **Permissions**: who may read, write and run the file (for a folder: open it), for you (*Owner*), your *Group* and all *Others*. If the file is yours, tick or untick a box and the change is made at once, for example *Run* for a script you downloaded. Files of other users and of the system show the boxes greyed out.
 
 #### Cut, copy and paste
 
@@ -147,7 +157,7 @@ The archive appears in the same folder, selected. The File Manager reads zip, ta
 
 ![The two-panel view](images/41/file-manager-two-panels.jpg)
 
-- **The places bar** at the very top of each panel has a button for your **Home** folder, the **Trash**, the **File System**, every **USB stick, disk or disc** that is plugged in, your **network drives**, and **Connect…** for a new one. Click one and the panel shows it; a disk that is not mounted yet (its name is in *italics*) is mounted first, a network drive is connected first. The right mouse button on a disk offers *Unmount*, *Safely Remove* and *Format…*, on a network drive *Disconnect*. The button of the place the panel is in looks pressed.
+- **The places bar** at the very top of each panel has a button for your **Home** folder, the **Trash**, the **File System**, every **USB stick, disk or disc** that is plugged in, your **network drives**, and **Connect…** for a new one. Click one and the panel shows it; a disk that is not mounted yet (its name is in *italics*) is mounted first, a network drive is connected first. The right mouse button on a disk offers *Unmount*, *Safely Remove* and *Format…*, on a network drive *Disconnect*. A **network server** you logged in to or added with *Connect to Server* has a button too: click it for the list of its shares, and click a share to connect it and see it in the panel. The button of the place the panel is in looks pressed.
 - **The path bar** above each panel has one button per folder of the path, as in CDE: click one to go to that folder. The active panel has the coloured path bar. The buttons Back, Forward, Up and Home in front of it work as in the tree view.
 - **The list** shows name, size, date and permissions; the line `..` leads to the folder above.
 - **The status line** below each panel shows the selected files with their size, and the free space on the disk.
@@ -195,6 +205,7 @@ Selecting, called **marking**, is separate from the cursor bar. ++insert++ or ++
 | ++shift+f4++ | Makes a new, empty file |
 | ++f3++ / ++f4++ | Opens the file in its program / in the Text Editor |
 | ++ctrl+shift+c++ | Copies the paths of the files to the clipboard |
+| ++alt+enter++ | Properties: size, dates, owner, permissions |
 
 Copying and moving run in the background with a progress window and a *Cancel* button. If a file of the same name is already there, the File Manager shows both and asks: *Overwrite*, *Skip*, *Keep Both* (the copy is called `report (2).odt`), or the same for all files.
 

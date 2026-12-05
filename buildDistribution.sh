@@ -261,7 +261,7 @@ main() {
 
     # As the user, not as root inside build.sh: MkDocs goes into docs/handbook/.venv.
     step "Building the User's Handbook (amadeos-handbook)"
-    "$root_dir/scripts/package-handbook.sh" --install-iso
+    "$root_dir/scripts/package-handbook.sh" --install-iso --version "$(local_version "$root_dir")"
 
     step "Building the amadeOS ISO"
     if [ "$quick" = 1 ]; then

@@ -51,6 +51,34 @@ jobs:
           version: ${{ needs.check.outputs.version }}
           files: dist/*.deb
 
+  # Only on main, after the release job published vX.Y.Z: the User's Handbook as the Debian package
+  # amadeos-handbook, attached to that release, where apt.amadeos.eu collects it. A job of its own, so a
+  # handbook that does not build never holds up the release; it can be re-run alone.
+  handbook:
+    needs: [check, release]
+    if: needs.check.outputs.channel == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The package version carries the date of the last commit to docs/handbook.
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install MkDocs
+        run: pip install -r docs/handbook/requirements.txt
+      - name: Build amadeos-handbook
+        run: scripts/package-handbook.sh --version "${{ needs.check.outputs.version }}" handbook-dist
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dpkg-deb --info handbook-dist/amadeos-handbook_*.deb
+          gh release upload "v${{ needs.check.outputs.version }}" handbook-dist/amadeos-handbook_*.deb --clobber
+
   commits:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

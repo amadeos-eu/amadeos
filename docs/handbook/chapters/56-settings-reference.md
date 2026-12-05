@@ -25,6 +25,7 @@ Your settings are in your home folder, in folders whose names start with a dot a
 | `shortcuts.conf` | Settings: Keyboard Shortcuts (only keys that differ from the defaults, and your own shortcuts); the window manager follows it at once | 33 |
 | `accessibility.conf` | Settings: Accessibility (pointer, keyboard aids, the palette before high contrast) | 33 |
 | `display.conf` | Settings: Display (one arrangement per set of monitors) | 39 |
+| `scale.conf` | Settings: Display, Scale (`auto` or a percentage); takes full effect at the next login | 39 |
 | `screen.conf` | Settings: Screen | 34 |
 | `power.conf` | Settings: Power | 34 |
 | `window.conf` | Settings: Window | 35 |

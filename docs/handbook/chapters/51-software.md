@@ -48,7 +48,7 @@ Many packages *recommend* others: packages that most people want with them, thou
 **Software → Settings…** has the switch **Install recommended packages**. It is on from the start, so installing a program also installs what it recommends, and installing `amadeos-games` brings all the games. Software lists these packages before it installs anything, as *Installing X also installs …*. Turn the switch off to get only the program and what it strictly needs; the setting is yours alone and is kept in `~/.config/amadeos/software.conf`.
 
 !!! note
-    The amadeOS image itself is built without recommended packages, to stay small, and apt in a terminal follows the system's setting. The switch in Software decides for what you install there, whatever that setting says.
+    The amadeOS image itself is built without recommended packages, to stay small. Once installed, amadeOS installs them like Debian does, in Software and with apt in a terminal (`/etc/apt/apt.conf.d/01amadeos-recommends`, chapter 52). The switch in Software decides for what you install there, whatever apt's setting says; in a terminal, `sudo apt install --no-install-recommends PACKAGE` leaves them out.
 
 !!! tip
     Removing a program keeps its settings files in the system and your own files in your home folder. Installing it again brings it back as you left it.

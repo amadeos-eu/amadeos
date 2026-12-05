@@ -94,6 +94,10 @@ Web addresses and file paths in the output are underlined when the mouse is on t
 
 *Edit → Preferences* (++ctrl+shift+comma++) chooses the colours (*Night*, *Paper*, *Desktop theme* that follows the colours of Settings, *Green screen*, *Amber screen*), the font and its size, the cursor, how many lines of output are kept (10,000, or unlimited), a different shell or command, and what a bell does: flash the window, a sound, or a notification when the tab is not in front.
 
+### Other computers and source code: ssh and git
+
+Two command-line tools come with amadeOS for work beyond your own computer. `ssh user@server` logs you in to another computer over the network, `scp letter.pdf user@server:` copies a file there, and `ssh-keygen` makes the key pair that lets you log in without a password (the public half, `~/.ssh/id_ed25519.pub`, goes to the server or to services such as GitHub). `git` fetches and keeps source code: `git clone` and the address of a repository copy a project to your computer.
+
 !!! switching "Coming from Windows or macOS"
     The Terminal is what the Command Prompt or PowerShell are on Windows and Terminal on macOS. The commands are those of Linux: `ls` instead of `dir`, `cp` instead of `copy`.
 

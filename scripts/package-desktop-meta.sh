@@ -42,6 +42,11 @@ deb_version="${version//-/\~}"
 # Without these the desktop does not start or gets no updates; they are depended on, not recommended.
 depends=(amadeos-archive-keyring amadeos-dm amadeos-session amadeos-wm amadeos-panel-cde amadeos-settings
     amadeos-packages)
+# Debian packages of the package list that every installed system must get, also one whose apt installs no
+# recommends (older installations kept live-build's --apt-recommends false until amadeos-packages switched it
+# back on): a new recommendation of amadeos-desktop would not reach those, a new dependency does. They are
+# depended on instead of recommended.
+debian_depends=(git openssh-client)
 # The other modules of amadeos-system and the packages the image builds itself (scripts/package-*.sh) or that
 # come from the libraries' repositories.
 system=(amadeos-panel-horizon amadeos-widgets amadeos-icons-horizon amadeos-java-options amadeos-memory amadeos-software amadeos-logviewer
@@ -67,7 +72,9 @@ done < <("$root_dir/scripts/list-repositories.sh" --all)
 
 debian=()
 while read -r name; do
-    [[ "$name" =~ $not_desktop ]] || debian+=("$name")
+    [[ "$name" =~ $not_desktop ]] && continue
+    [[ " ${debian_depends[*]} " == *" $name "* ]] && continue
+    debian+=("$name")
 done < <(sed 's/#.*//' "$root_dir/config/package-lists/amadeos.list.chroot" | awk 'NF { print $1 }')
 
 join() {
@@ -87,7 +94,7 @@ Section: metapackages
 Priority: optional
 Maintainer: amadeOS Project <developers@datazuul.com>
 Homepage: https://www.amadeos.eu
-Depends: $(join "${depends[@]}")
+Depends: $(join "${depends[@]}" "${debian_depends[@]}")
 Recommends: $(join "${system[@]}" "${programs[@]}" "${debian[@]}")
 Suggests: $(join amadeos-games "${optional[@]}")
 Description: amadeOS desktop with all its programs

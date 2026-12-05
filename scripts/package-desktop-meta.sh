@@ -42,9 +42,10 @@ deb_version="${version//-/\~}"
 # Without these the desktop does not start or gets no updates; they are depended on, not recommended.
 depends=(amadeos-archive-keyring amadeos-dm amadeos-session amadeos-wm amadeos-panel-cde amadeos-settings
     amadeos-packages)
-# Debian packages of the package list that installed systems must get even though the image's apt does not
-# install recommends (live-build --apt-recommends false stays in the installed system): a new recommendation of
-# amadeos-desktop would not reach them, a new dependency does. They are depended on instead of recommended.
+# Debian packages of the package list that every installed system must get, also one whose apt installs no
+# recommends (older installations kept live-build's --apt-recommends false until amadeos-packages switched it
+# back on): a new recommendation of amadeos-desktop would not reach those, a new dependency does. They are
+# depended on instead of recommended.
 debian_depends=(git openssh-client)
 # The other modules of amadeos-system and the packages the image builds itself (scripts/package-*.sh) or that
 # come from the libraries' repositories.

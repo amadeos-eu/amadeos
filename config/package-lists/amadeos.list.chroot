@@ -20,6 +20,10 @@ xterm
 # Tab completion for the options of apt, git, systemctl and other commands in bash (amade-terminal
 # recommends it, but the image installs no recommends)
 bash-completion
+# git and the SSH client (ssh, scp, sftp, ssh-keygen): fetching source code, logging in to another
+# computer, copying files to a server. amadeos-desktop depends on both, so installed systems get them too
+git
+openssh-client
 dbus
 dbus-x11
 libpam-systemd

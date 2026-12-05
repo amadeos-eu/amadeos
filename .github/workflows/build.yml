@@ -47,19 +47,38 @@ jobs:
           fetch-depth: 0
       - name: Build the meta package amadeos-desktop
         run: scripts/package-desktop-meta.sh --version "${{ needs.check.outputs.version }}" dist
-      # The User's Handbook for reading offline (amadeos-handbook), so installed systems get each edition
-      # from apt.amadeos.eu like the programs.
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
-      - name: Build the handbook package amadeos-handbook
-        run: |
-          pip install -r docs/handbook/requirements.txt
-          scripts/package-handbook.sh --version "${{ needs.check.outputs.version }}" dist
       - uses: amadeos-eu/amadeos-ci/release@main
         with:
           version: ${{ needs.check.outputs.version }}
           files: dist/*.deb
+
+  # Only on main, after the release job published vX.Y.Z: the User's Handbook as the Debian package
+  # amadeos-handbook, attached to that release, where apt.amadeos.eu collects it. A job of its own, so a
+  # handbook that does not build never holds up the release; it can be re-run alone.
+  handbook:
+    needs: [check, release]
+    if: needs.check.outputs.channel == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Release X.Y.Z: the package is plain X.Y.Z (package-handbook.sh --version).
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install MkDocs
+        run: pip install -r docs/handbook/requirements.txt
+      - name: Build amadeos-handbook
+        run: scripts/package-handbook.sh --version "${{ needs.check.outputs.version }}" handbook-dist
+      - name: Attach it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dpkg-deb --info handbook-dist/amadeos-handbook_*.deb
+          gh release upload "v${{ needs.check.outputs.version }}" handbook-dist/amadeos-handbook_*.deb --clobber
 
   commits:
     if: github.event_name == 'pull_request'

@@ -191,6 +191,20 @@ main() {
         display_wrapper=(xvfb-run -a -s "-screen 0 1440x900x24")
     fi
 
+    # The version of a local build of the checkout in $1, from its branch and tags (next-version.sh of
+    # amadeos-ci, as in CI). A local build of develop is version X.Y.Z-dev.0 and of release X.Y.Z-pre.0
+    # (Debian ~dev.0 and ~pre.0): lower than every CI build of that version, so a package from the
+    # amadeOS repository replaces it. A released commit on main (tagged vX.Y.Z) gets exactly X.Y.Z;
+    # main without a tag (no release branches yet, or CI has not tagged it yet) builds as dev.
+    local_version() {
+        local dir="$1" channel=dev
+        case "$(git -C "$dir" branch --show-current)" in
+            release) channel=pre ;;
+            main) git -C "$dir" tag --points-at HEAD | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$' && channel=release ;;
+        esac
+        (cd "$dir" && GITHUB_RUN_NUMBER=0 "$parent_dir/amadeos-ci/scripts/next-version.sh" "$channel")
+    }
+
     step "Building amade-commons"
     (cd "$commons_dir" && "${display_wrapper[@]}" ./gradlew "${gradle_args[@]}")
 
@@ -218,16 +232,9 @@ main() {
         step "Building $app and adding it to amadeOS"
         # settings.gradle of every app includes ../amade-commons, so the app is built against the
         # checkout pulled above, not against the JitPack version in its build.gradle.
-        # A local build of develop is version X.Y.Z-dev.0 and of release X.Y.Z-pre.0 (Debian ~dev.0 and
-        # ~pre.0): lower than every CI build of that version, so a package from the amadeOS repository
-        # replaces it. A released commit on main (tagged vX.Y.Z) gets exactly X.Y.Z; main without a
-        # tag (no release branches yet, or CI has not tagged it yet) builds as dev.
-        local version channel=dev
-        case "$(git -C "$parent_dir/$app" branch --show-current)" in
-            release) channel=pre ;;
-            main) git -C "$parent_dir/$app" tag --points-at HEAD | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$' && channel=release ;;
-        esac
-        version=$(cd "$parent_dir/$app" && GITHUB_RUN_NUMBER=0 "$parent_dir/amadeos-ci/scripts/next-version.sh" "$channel")
+        # The version comes from the app's branch and tags (local_version above).
+        local version
+        version=$(local_version "$parent_dir/$app")
         if [ "$app" = amade-game-engine ]; then
             # Its package is the Game Developer's Handbook, which needs every game checked out next to it:
             # like the other handbooks, a missing one does not stop the image.
@@ -244,12 +251,17 @@ main() {
     if grep -qs "installToAmadeOs" "$commons_dir/build.gradle"; then
         step "Building the Application Developer's Handbook (amade-app-handbook)"
         rm -f "$packages_dir"/amade-app-handbook_*.deb
-        (cd "$commons_dir" && ./gradlew --no-daemon installToAmadeOs) \
+        # Versioned like the apps (local_version): without -PappVersion Gradle falls back to 0.0.0-dev.0,
+        # and the image shipped amade-app-handbook 0.0.0~dev.0+<date> even when built from a release.
+        local commons_version
+        commons_version=$(local_version "$commons_dir")
+        (cd "$commons_dir" && ./gradlew --no-daemon -PappVersion="$commons_version" installToAmadeOs) \
             || echo "[buildDistribution] Warning: amade-app-handbook could not be built; continuing without it." >&2
     fi
 
     # As the user, not as root inside build.sh: MkDocs goes into docs/handbook/.venv.
     step "Building the User's Handbook (amadeos-handbook)"
+    # Its version (that of amadeos, see the script) is the one build-image.sh checks for, so build.sh keeps it.
     "$root_dir/scripts/package-handbook.sh" --install-iso
 
     step "Building the amadeOS ISO"

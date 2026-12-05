@@ -2,11 +2,11 @@
 
 What is open and planned comes first, then a timeline of what has been achieved, newest first. A feature counts as verified only with evidence from the QEMU live image or real hardware; merged work without that evidence is listed under *Waiting for a test*. The detailed notes of each milestone up to 2026-10-24 are in the git history (ROADMAP.md at commit `b58c372`).
 
-Status date: 2026-11-13
+Status date: 2026-12-05
 
 ## Project direction
 
-amadeOS is a free, European, Java-centred desktop system based on a minimal Debian x86-64 live image, with its own Java window manager, two desktop looks (Horizon with top bar and dock, the default since 1.1.0, and Classic with the CDE-style Front Panel), display manager and applications. Current release: **1.3.0** (2026-11-13). The architectural decisions and rejected alternatives are in [`CONCEPT.md`](CONCEPT.md).
+amadeOS is a free, European, Java-centred desktop system based on a minimal Debian x86-64 live image, with its own Java window manager, two desktop looks (Horizon with top bar and dock, the default since 1.1.0, and Classic with the CDE-style Front Panel), display manager and applications. Current release: **1.4.3** (2026-12-05). The architectural decisions and rejected alternatives are in [`CONCEPT.md`](CONCEPT.md).
 
 ```mermaid
 flowchart TD
@@ -39,7 +39,7 @@ flowchart TD
 | M0 Reproducible build | Done 2026-10-09 |
 | M1 Boot (BIOS and UEFI) · M2 Session launcher · M3 Native X11 · M4 Floating WM · M5 Integrated session · M6 Power and lifecycle · M7 Reparenting and decorations · M8 Front Panel and themes · M9 Java display manager · M10 XDG discovery and .deb apps | Done 2026-10-10 |
 | M11 Virtual workspaces and root menu | Done 2026-10-11 |
-| M12 Releases and versions | Done 2026-10-25 (1.0.0; 1.1.0 on 2026-11-04; 1.2.0 on 2026-11-07; 1.3.0 on 2026-11-13) |
+| M12 Releases and versions | Done 2026-10-25 (1.0.0; 1.1.0 on 2026-11-04; 1.2.0 on 2026-11-07; 1.3.0 on 2026-11-13; 1.4.0 on 2026-11-15; 1.4.1 on 2026-11-29; 1.4.3 on 2026-12-05) |
 | M12 Compatibility and security hardening | In progress |
 | M13 Application suite | Done 2026-11-05; the rest is under *Later* |
 | M14 Installation to disk | In progress: BIOS install verified in QEMU; UEFI and hardware open |
@@ -66,7 +66,7 @@ Merged and installed by `buildDistribution.sh`, but so far only checked under Xv
 - Alt+Tab switcher, clipboard manager, bell through the sound card (Xvfb ignores `xset b`), gnome-keyring unlocked at login.
 - Software (M15): the end-to-end test in QEMU — first start loads the package lists, the polkit password window appears, a package gets installed, an update goes through the panel cell.
 - Installer (M14): the UEFI path (`run-qemu.sh --uefi`) and installing next to Windows, then the Zephyrus laptop (UEFI, NVMe, Secure Boot with the signed shim).
-- Not tested at all yet: real hardware, graphics acceleration, firmware, WLAN, audio, suspend/resume, several monitors, USB boot.
+- Real hardware: an ASUS ROG laptop with two graphics chips (NVIDIA with nouveau) boots the 1.4.3 image into the desktop (2026-12-05). Not tested at all yet: other hardware, graphics acceleration, firmware, WLAN, audio, suspend/resume, several monitors, USB boot.
 
 ### Missing for daily use
 
@@ -90,7 +90,7 @@ Nice to have: sticky notes, weather, ~~a font viewer~~ (built 2026-11-06, `amade
 
 ### M12 — Compatibility, security and release hardening
 
-**Releases and versions: done.** Semantic Versioning from Conventional Commits in every repository since 2026-10-25, branches develop/release/main moved by the Promote workflow of [amadeos-ci](https://github.com/amadeos-eu/amadeos-ci) (`check-release-setup.sh` checks them, `check-builds.sh` shows the builds after a Promote); amadeOS 1.0.0, 1.1.0, 1.2.0 and 1.3.0 are released; amade-commons and amade-game-engine also go to Maven Central as `eu.amadeos`.
+**Releases and versions: done.** Semantic Versioning from Conventional Commits in every repository since 2026-10-25, branches develop/release/main moved by the Promote workflow of [amadeos-ci](https://github.com/amadeos-eu/amadeos-ci) (`check-release-setup.sh` checks them, `check-builds.sh` shows the builds after a Promote); amadeOS 1.0.0, 1.1.0, 1.2.0, 1.3.0 and 1.4.x are released; amade-commons and amade-game-engine also go to Maven Central as `eu.amadeos`.
 
 **Hardening: open.**
 
@@ -153,6 +153,10 @@ Built: the privileged helper `/usr/libexec/amadeos-packages` (apt through `pkexe
 ## Timeline
 
 Newest first. Numbers without a repository name are pull requests in this repository; amadeos-system is abbreviated *system*, amade-commons *commons*.
+
+### 2026-12-05
+
+- **amadeOS 1.4.3 released** (tag `v1.4.3`, ISO of 2.0 GB, close to GitHub's 2 GiB limit per file; amadeos.eu website PR) with amadeos-system 1.8.1: the first boot on real hardware, an ASUS ROG laptop with an NVIDIA chip, looped in the display manager because Xorg needed more than six seconds. `amadeos-dm` now waits up to 30 s for an answer from Xorg, falls back to modesetting on the boot GPU alone and then to the firmware framebuffer, keeps a log per attempt and stops with a clear message instead of restarting forever (system #135). The image brings the graphics firmware for AMD, Intel and NVIDIA chips (#218). `buildDistribution.sh` also clones the optional games, which the Game Developer's Handbook quotes (#219).
 
 ### 2026-11-15
 

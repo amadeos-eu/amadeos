@@ -23,7 +23,7 @@ Click a program to see its description on the right: its name and summary, wheth
 
 1. Choose the program in the list.
 2. Click **Install** (or **Remove** for an installed program).
-3. If the program needs other packages, Software lists them and asks; the same when removing it would remove others that need it.
+3. If the program brings other packages, the ones it needs and the ones it recommends, Software lists them and asks; the same when removing it would remove others that need it.
 4. Type your password in the *Authentication Required* window (chapter 50).
 
 A progress bar shows the download and the installation. **Details** at the bottom shows what the package system is doing, line by line. A new application appears in its Front Panel drawer by itself (chapter 22).
@@ -40,6 +40,15 @@ Every list in Software has a check box in front of each package, and the ticks c
 4. Press **Apply changes** (or **Software → Apply changes**, Ctrl+Enter). Software lists what it will install, update and remove, and what else comes with it, such as packages a program needs. Press **OK** and type your password once.
 
 All of it runs as one installation, so the package system works out the dependencies of everything together. The ticks of the *Updates* tab (chapter 52) are the same marks: waiting updates are ticked from the start, and an update you untick in the *Updates* tab is unticked in the catalog too.
+
+## Recommended packages
+
+Many packages *recommend* others: packages that most people want with them, though the program also starts without them, such as plug-ins, documentation or spelling dictionaries. Some packages consist only of recommendations: `amadeos-games` holds no game itself but recommends every game of amadeOS (chapter 49).
+
+**Software → Settings…** has the switch **Install recommended packages**. It is on from the start, so installing a program also installs what it recommends, and installing `amadeos-games` brings all the games. Software lists these packages before it installs anything, as *Installing X also installs …*. Turn the switch off to get only the program and what it strictly needs; the setting is yours alone and is kept in `~/.config/amadeos/software.conf`.
+
+!!! note
+    The amadeOS image itself is built without recommended packages, to stay small, and apt in a terminal follows the system's setting. The switch in Software decides for what you install there, whatever that setting says.
 
 !!! tip
     Removing a program keeps its settings files in the system and your own files in your home folder. Installing it again brings it back as you left it.
@@ -75,8 +84,9 @@ Everything Software does, `apt` does in a terminal:
 | `apt search WORD` | Searches for packages. |
 | `apt show PACKAGE` | Describes a package. |
 | `sudo apt install PACKAGE` | Installs it. |
+| `sudo apt install --install-recommends PACKAGE` | Installs it with the packages it recommends. |
 | `sudo apt remove PACKAGE` | Removes it. |
 | `apt list --installed` | Lists what is installed. |
 
 ??? hood "Under the hood"
-    Software reads the package lists with apt as you, without rights, and sorts the packages with the AppStream data of the Debian archive (package `appstream`); the amade applications bring their own descriptions in `/usr/share/metainfo/`. To install, update or remove, it runs the helper `/usr/libexec/amadeos-packages` through `pkexec`, the only part that runs as root. **Apply changes** is one call of `amadeos-packages apply --install … --upgrade … --remove …`, which runs a single `apt-get install` (removals as `PACKAGE-`); updated packages that were installed only as dependencies stay marked so, so that `apt autoremove` still knows them. The helper writes what apt and dpkg said to `/var/log/amadeos-packages.log`.
+    Software reads the package lists with apt as you, without rights, and sorts the packages with the AppStream data of the Debian archive (package `appstream`); the amade applications bring their own descriptions in `/usr/share/metainfo/`. To install, update or remove, it runs the helper `/usr/libexec/amadeos-packages` through `pkexec`, the only part that runs as root. **Apply changes** is one call of `amadeos-packages apply --recommends --install … --upgrade … --remove …`, which runs a single `apt-get install` (removals as `PACKAGE-`); `--recommends` or `--no-recommends`, from the switch *Install recommended packages*, becomes `-o APT::Install-Recommends=true` or `false` for that run, and Software's simulation beforehand uses the same option; updated packages that were installed only as dependencies stay marked so, so that `apt autoremove` still knows them. The helper writes what apt and dpkg said to `/var/log/amadeos-packages.log`.

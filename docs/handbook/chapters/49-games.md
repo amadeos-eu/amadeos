@@ -7,11 +7,13 @@ The image brings two of them, **Mines** and **Solitaire**; they are in the Games
 ## Installing more games
 
 - **One game:** open **Software** (chapter 51), choose *Games* on the left or search for the game's name, and click **Install**. The administrator's password is asked for.
-- **All games at once:** the package `amadeos-games` brings every game of amadeOS. Install it in a terminal:
+- **All games at once:** the package `amadeos-games` brings every game of amadeOS, as its *recommended packages*. Install it in **Software** (search for `amadeos-games`; *Install recommended packages* in **Software → Settings…** must be on, as it is from the start, chapter 51), or in a terminal:
 
     ```sh
-    sudo apt install amadeos-games
+    sudo apt install --install-recommends amadeos-games
     ```
+
+    Without `--install-recommends`, apt on amadeOS installs only the empty package `amadeos-games` and lists the games under *Recommended packages*.
 
     Games that a later amadeOS release adds then arrive with the normal updates (chapter 52). A game you remove stays removed.
 

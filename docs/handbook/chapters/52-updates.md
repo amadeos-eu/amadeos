@@ -15,7 +15,7 @@ Click it for its menu:
 | **Install all updates** | Installs everything that waits. |
 | **Install security updates only** | Installs the security updates and leaves the rest. |
 | **Check now** | Asks the Debian mirror and the amadeOS repository for new updates now; needs no password. |
-| **Settings…** | The setting for automatic security updates (below). |
+| **Settings…** | The setting for automatic security updates (below) and whether recommended packages are installed too (chapter 51). |
 
 Installing asks for your password (chapter 50). Then a small window shows what is being installed, with a progress bar; **Details** shows the messages of apt, the program that does the work. **Hide** puts the window away while the installation goes on; *Show progress…* in the cell's menu brings it back. When it is done, the window says *The updates are installed*, and the cell disappears until the next updates arrive.
 
@@ -46,7 +46,7 @@ An update of Java is different: the desktop and almost all amadeOS programs are 
 
 ## Automatic security updates
 
-**Software → Settings…** (or *Settings…* in the updates cell, or the *Updates* page of Settings, chapter 38) has one switch: **Install security updates automatically**. Turned on, amadeOS installs security updates once a day in the background, without asking. Other updates still wait for you.
+**Software → Settings…** (or *Settings…* in the updates cell, or the *Updates* page of Settings, chapter 38) has the switch **Install security updates automatically**. Turned on, amadeOS installs security updates once a day in the background, without asking. Other updates still wait for you.
 
 It is off at first, because amadeOS changes nothing without you. Turn it on for a computer that others use, or one you do not look after every week.
 

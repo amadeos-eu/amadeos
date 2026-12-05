@@ -11,7 +11,7 @@ The list on the left offers seven sizes, from *1 Smallest* to *7 Largest*; *4 No
 The amadeOS applications change their text at once, even while they are open, and Settings itself does too. Other desktop tools take the new size when they start next. Window titles and the Front Panel keep their size, so the desktop around your work stays the same.
 
 !!! tip "Bigger text in other programs"
-    Programs that are not part of amadeOS, such as Firefox or LibreOffice, keep their own text size. Firefox and this handbook zoom with ++ctrl+plus++ and ++ctrl+minus++.
+    Programs built with GTK, such as Firefox, GIMP or the file dialogs, take the new size at once as well, for their menus and buttons. The text of a web page stays as it is: Firefox and this handbook zoom with ++ctrl+plus++ and ++ctrl+minus++. LibreOffice keeps its own text size.
 
 **Manage Fonts…** below the sizes opens the Font Viewer, which shows the fonts themselves.
 
@@ -82,4 +82,4 @@ A click on a window's title bar always brings it to the front, whatever *Raise w
     Opening the windows of your last session again at login, as CDE could. Until then the desktop starts empty, with the programs of the list above.
 
 ??? hood "Under the hood"
-    The font size is stored as a number from 1 to 7 in `~/.config/amadeos/font.conf`; programs built on *amade-commons* watch the file and scale all the fonts of their Motif look by the same factor, from 75 % to 150 %. The window settings are in `~/.config/amadeos/window.conf` (`focus=click` or `pointer`, `raise.when.active`, `move.contents`), which the window manager watches. Startup keeps a desktop entry (a `.desktop` file) for each program in `~/.config/autostart/`, the folder other desktops use for the same purpose, and the services you switched off in `~/.config/amadeos/startup.conf` (`disabled=40-amadeos-clipboard`).
+    The font size is stored as a number from 1 to 7 in `~/.config/amadeos/font.conf`; programs built on *amade-commons* watch the file and scale all the fonts of their Motif look by the same factor, from 75 % to 150 %. Other programs hear of it through the XSETTINGS daemon `xsettingsd`, which the service *Settings for GTK and Java programs* starts at login: Settings writes its file `~/.config/amadeos/xsettingsd.conf` (theme light or dark, pointer, font as `Sans 10` at size 4, smooth text, double-click time) and tells the daemon, and every running GTK and Java program takes the new values. The window settings are in `~/.config/amadeos/window.conf` (`focus=click` or `pointer`, `raise.when.active`, `move.contents`), which the window manager watches. Startup keeps a desktop entry (a `.desktop` file) for each program in `~/.config/autostart/`, the folder other desktops use for the same purpose, and the services you switched off in `~/.config/amadeos/startup.conf` (`disabled=40-amadeos-clipboard`).

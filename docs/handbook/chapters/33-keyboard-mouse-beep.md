@@ -80,6 +80,30 @@ Three keys belong to the desktop and are shown in grey: ++alt+tab++ and ++alt+sh
 
 The **Double-click test** box opens and closes when you double-click it at the speed set on the slider. If it does not react, move the slider to the right.
 
+### Pointer
+
+The lower part of the page chooses how the mouse pointer looks. The list shows every pointer installed on the computer, each with its arrow, hand and text cursor; the box next to it shows the chosen one at the chosen size, on a light and on a dark background, the way it will look on the screen.
+
+| Pointer | What it looks like |
+|---|---|
+| **Classic (X11)** | X's own black arrow with a white edge, as in the classic desktops. The default. |
+| **Adwaita** | The black pointer of GNOME, with a thin white edge. |
+| **DMZ (White)**, **DMZ (Black)** | A white pointer with a black edge, or a black one with a white edge. |
+| **Breeze**, **Breeze Light** | The pointers of KDE, dark or light. |
+| **Bibata Modern** and **Bibata Original** | Modern pointers with rounded (*Modern*) or pointed (*Original*) tips, each in *Amber* (orange), *Classic* (black) and *Ice* (white). |
+| **Oxygen** | Older KDE pointers in *Black*, *Blue*, *White*, *Yellow* and *Zion* (blue-grey). |
+| **Comix Cursors** | Hand-drawn comic pointers in *Black*, *Blue*, *Green*, *Orange*, *Red* and *White*, each also *Slim*. |
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Size** | *Small* (24 pixels), *Medium* (32), *Large* (48) or *Extra large* (64). A pointer that is not made in that size uses its nearest one; the page then says which sizes it has. | Small |
+| **Defaults** | The classic pointer in the small size again. | — |
+
+*Apply* changes the pointer at once: on the desktop, on the window frames and in the programs that are already open, also in Firefox, LibreOffice and other GTK programs. Only pointers a program draws itself, such as a brush in the image editor, stay as they are.
+
+!!! tip "More pointers"
+    Every cursor theme you install appears in the list the next time you open the page. *Software* (chapter 51) has more of them, for example `oxygen-cursor-theme-extra` with 25 more colours of the Oxygen pointer. Your own themes go to `~/.icons` or `~/.local/share/icons`.
+
 !!! tip "Double-click speed"
     Programs read the double-click time when they start. Programs that are already open keep the old one until you start them again.
 
@@ -128,13 +152,11 @@ The **beep** is the short sound the desktop and the programs make to say no, for
 |---|---|---|
 | **High contrast** | *White on black* or *Black on white*: a colour palette with the strongest contrast, white or black text and a blue or yellow title bar for the active window. *Off* goes back to the palette you had before. | off |
 | **Text size** | **Change in Font…** opens the *Font* page (chapter 35), where the text of all programs gets larger. | — |
-| **Mouse pointer** | *Classic* is X's black and white arrow. *White* and *Black* are pointers with a clear edge, in three **sizes**: normal (24 pixels), large (32) and very large (48). | Classic |
+| **Mouse pointer** | **Change in Mouse…** opens the *Mouse* page, where you choose a larger, white or coloured pointer (see [Pointer](#pointer)). | — |
 
 High contrast is a palette like those on the *Color* page (chapter 31): it stays until you choose another palette there, and the window frames and the Front Panel follow it too.
 
 ![High contrast, white on black](images/33/settings-high-contrast.jpg)
-
-The new pointer shows at once: on the desktop, on the window frames and in the programs that are already open. Only pointers a program draws itself, such as a brush in the image editor, stay as they are. The size works for the classic pointer too.
 
 ### Typing
 
@@ -160,7 +182,9 @@ These are the keyboard aids of the X server (*AccessX*):
 ??? hood "Under the hood"
     Keyboard Shortcuts writes `~/.config/amadeos/shortcuts.conf`, only with the keys that differ from the defaults (`terminal=Super+Return`, `search=none` for a shortcut that is off) and your own shortcuts as `custom.1.name`, `custom.1.command` and `custom.1.keys`. The window manager watches the file and grabs the new keys at once (`XGrabKey` on the root window). The window that waits for the new keys takes the whole keyboard for a moment (`XGrabKeyboard`), which is why it can see keys the window manager has grabbed.
 
-    Accessibility writes `~/.config/amadeos/accessibility.conf`. *Apply* and the next login hand the keyboard aids to the X server with `xkbset` (`sticky`, `slowkeys`, `bouncekeys`, `mousekeys`, `accessx`, `feedback`; `xkbset exp` keeps them from switching off after two idle minutes) and the pointer with `xrdb` (`Xcursor.theme`, `Xcursor.size`) and `xsetroot -cursor_name left_ptr`. The white and black pointers are the DMZ cursor themes of the package `dmz-cursor-theme`; the classic pointer is the theme `amadeos-classic` (X's own cursors at 24, 32 and 48 pixels), which `amadeos-settings` makes the system's default cursor theme. The window manager notices the new resources and swaps the pointer of every open window. The high contrast palettes are `/etc/amadeos/themes/high-contrast-dark` and `high-contrast-light`; the palette before is kept in `accessibility.conf`.
+    Accessibility writes `~/.config/amadeos/accessibility.conf`. *Apply* and the next login hand the keyboard aids to the X server with `xkbset` (`sticky`, `slowkeys`, `bouncekeys`, `mousekeys`, `accessx`, `feedback`; `xkbset exp` keeps them from switching off after two idle minutes). The high contrast palettes are `/etc/amadeos/themes/high-contrast-dark` and `high-contrast-light`; the palette before is kept in `accessibility.conf`.
 
 ??? hood "Under the hood: Keyboard, Mouse, Beep and Sound"
-    Keyboard, Mouse and Beep share one file, `~/.config/amadeos/input.conf`. *Apply* hands the settings to the X server with the standard tools `xset` (repeat, click, acceleration, beep), `xmodmap` (handedness) and `xrdb` (double-click time). At login, `/etc/amadeos/autostart.d/10-amadeos-input` runs `amadeos-settings input`, which applies the file again. The Sound page writes no file: it asks PipeWire with `pactl` (`list sinks`, `list sources`, `list cards`) and sets the volume, the default device and the card profile there (`set-sink-volume`, `set-default-sink`, `set-card-profile`), which remembers them for the next login. The test tone is played with `paplay`, the input level is read with `parec`.
+    Keyboard, Mouse and Beep share one file, `~/.config/amadeos/input.conf`. *Apply* hands the settings to the X server with the standard tools `xset` (repeat, click, acceleration, beep), `xmodmap` (handedness) and `xrdb` (double-click time). At login, `/etc/amadeos/autostart.d/10-amadeos-input` runs `amadeos-settings input`, which applies the file again.
+
+    The pointer has its own file, `~/.config/amadeos/pointer.conf` (`theme`, `size`; a pointer chosen on the Accessibility page of amadeOS 1.4 is taken over from `accessibility.conf`). *Apply* and every login set it with `xrdb` (`Xcursor.theme`, `Xcursor.size`) and `xsetroot -cursor_name left_ptr`; the window manager notices the new resources and swaps the pointer of every open window. Without a size, X would take one from the screen's resolution, which made the classic pointer twice or three times as large on big screens; that is why the size is now always set. *Apply* also writes `gtk-cursor-theme-name` and `gtk-cursor-theme-size` into `~/.config/gtk-3.0/settings.ini` and `gtk-4.0/settings.ini`, the theme into `~/.icons/default/index.theme`, and sets `cursor-theme` and `cursor-size` in `org.gnome.desktop.interface` with `gsettings` for Flatpak programs. The pointers come from the packages `dmz-cursor-theme`, `adwaita-icon-theme`, `breeze-cursor-theme`, `bibata-cursor-theme`, `oxygen-cursor-theme` and `comixcursors-righthanded`; the classic pointer is the theme `amadeos-classic` (X's own cursors at 24, 32, 48 and 64 pixels), which `amadeos-settings` makes the system's default cursor theme. The Sound page writes no file: it asks PipeWire with `pactl` (`list sinks`, `list sources`, `list cards`) and sets the volume, the default device and the card profile there (`set-sink-volume`, `set-default-sink`, `set-card-profile`), which remembers them for the next login. The test tone is played with `paplay`, the input level is read with `parec`.

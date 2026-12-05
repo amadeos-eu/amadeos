@@ -13,7 +13,7 @@ The image brings two of them, **Mines** and **Solitaire**; they are in the Games
     sudo apt install --install-recommends amadeos-games
     ```
 
-    Without `--install-recommends`, apt on amadeOS installs only the empty package `amadeos-games` and lists the games under *Recommended packages*.
+    `--install-recommends` matters on systems installed from an older image that have not yet had the update bringing the setting `/etc/apt/apt.conf.d/01amadeos-recommends` yet (chapter 52): there apt would install only the empty package `amadeos-games` and list the games under *Recommended packages*.
 
     Games that a later amadeOS release adds then arrive with the normal updates (chapter 52). A game you remove stays removed.
 

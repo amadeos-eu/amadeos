@@ -37,6 +37,7 @@ Your settings are in your home folder, in folders whose names start with a dot a
 | `proxy.conf` | Settings: Network (the password is in the keyring) | 38 |
 | `locale.conf` | The greeter and the language button | 25 |
 | `formats.conf` | Settings: Date and Time (formats apart from the language) | 38 |
+| `xsettingsd.conf` | Settings, from the files above: the colours (light or dark), pointer, font size and double-click time for GTK and Java programs; written anew at every login and every change, so edits by hand do not last | 31, 35 |
 | `session.conf` | You, by hand | 55 |
 | `autostart.d/` | You, by hand | 55 |
 

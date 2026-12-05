@@ -39,6 +39,12 @@ breeze-cursor-theme
 bibata-cursor-theme
 oxygen-cursor-theme
 comixcursors-righthanded
+# The XSETTINGS daemon (80 KB): hands the Settings' colours (GTK light or dark), pointer, font size, smooth text and
+# double-click time to running GTK and Java programs (/etc/amadeos/autostart.d/12-amadeos-xsettings of
+# amadeos-settings). gnome-themes-extra-data (500 KB) gives GTK 3 the theme name Adwaita-dark. Both are
+# dependencies of amadeos-settings.
+xsettingsd
+gnome-themes-extra-data
 # The user's folders in the session's language (~/Dokumente, ~/Downloads ...), created at login by
 # /etc/amadeos/autostart.d/05-xdg-user-dirs of amadeos-session.
 xdg-user-dirs

@@ -50,7 +50,7 @@ Click a palette in the list. The colour chips to the right show its colours; hol
 - **Text** and **Inactive text**;
 - **Workspace One** to **Four**, the colours of the workspace buttons in the Front Panel (chapter 24).
 
-Click **Apply**. The window frames, the Front Panel and the open amadeOS applications change at once. Programs that are not part of amadeOS, such as Firefox or LibreOffice, keep their own look.
+Click **Apply**. The window frames, the Front Panel and the open amadeOS applications change at once. Programs built with GTK, such as Firefox, GIMP or the file dialogs, follow too, even while they are open: with a dark palette they turn dark, with a light one light, and with a high contrast palette they use high contrast. LibreOffice keeps its own look.
 
 ## The icon theme
 

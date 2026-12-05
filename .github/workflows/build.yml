@@ -2,7 +2,8 @@ name: Build
 
 # develop builds X.Y.Z-dev.N, release X.Y.Z-pre.N and main the release X.Y.Z, which the release job
 # tags (see CONTRIBUTING.md, "Commits and versions"). The ISO itself is built locally with
-# buildDistribution.sh; the release carries the meta package amadeos-desktop, which apt.amadeos.eu collects.
+# buildDistribution.sh; the release carries the meta packages amadeos-desktop and amadeos-games and the
+# handbook package amadeos-handbook, which apt.amadeos.eu collects.
 on:
   push:
     branches: [develop, release, main]
@@ -63,7 +64,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # The package version carries the date of the last commit to docs/handbook.
+          # Release X.Y.Z: the package is plain X.Y.Z (package-handbook.sh --version).
           fetch-depth: 0
       - uses: actions/setup-python@v7
         with:

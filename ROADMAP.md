@@ -156,6 +156,7 @@ Newest first. Numbers without a repository name are pull requests in this reposi
 
 ### 2026-12-11
 
+- Reef, the 22nd game ([`amade-reef-game`](https://github.com/amadeos-eu/amade-reef-game), game engine chapter 80 opening Part VIII *More Action* and `tile.Chain`, system Horizon icon): an underwater arcade shooter, a sea serpent of segments that splits where it is hit, crab, jellyfish, ray and pearl clam, three difficulties, keys, gamepad or mouse; optional like the other games. User's Handbook chapter 49.
 - Mahjong, the 21st game ([`amade-mahjong-game`](https://github.com/amadeos-eu/amade-mahjong-game), game engine chapter 12, system Horizon icon): tile solitaire with six own layouts, deals that can always be cleared (built backwards), hints, a shuffle that stays solvable, game numbers and best times per layout; optional like the other games. User's Handbook chapter 49.
 
 ### 2026-12-05

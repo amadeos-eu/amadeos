@@ -154,6 +154,10 @@ Built: the privileged helper `/usr/libexec/amadeos-packages` (apt through `pkexe
 
 Newest first. Numbers without a repository name are pull requests in this repository; amadeos-system is abbreviated *system*, amade-commons *commons*.
 
+### 2026-12-11
+
+- Mahjong, the 21st game ([`amade-mahjong-game`](https://github.com/amadeos-eu/amade-mahjong-game), game engine chapter 12, system Horizon icon): tile solitaire with six own layouts, deals that can always be cleared (built backwards), hints, a shuffle that stays solvable, game numbers and best times per layout; optional like the other games. User's Handbook chapter 49.
+
 ### 2026-12-05
 
 - **amadeOS 1.4.3 released** (tag `v1.4.3`, ISO of 2.0 GB, close to GitHub's 2 GiB limit per file; amadeos.eu website PR) with amadeos-system 1.8.1: the first boot on real hardware, an ASUS ROG laptop with an NVIDIA chip, looped in the display manager because Xorg needed more than six seconds. `amadeos-dm` now waits up to 30 s for an answer from Xorg, falls back to modesetting on the boot GPU alone and then to the firmware framebuffer, keeps a log per attempt and stops with a clear message instead of restarting forever (system #135). The image brings the graphics firmware for AMD, Intel and NVIDIA chips (#218). `buildDistribution.sh` also clones the optional games, which the Game Developer's Handbook quotes (#219).

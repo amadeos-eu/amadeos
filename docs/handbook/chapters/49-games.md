@@ -1,8 +1,8 @@
 # 49. Games
 
-amadeOS has **twenty games**, written for amadeOS with its own game engine. They have no advertising, no accounts and no purchases, and need no network.
+amadeOS has **twenty-one games**, written for amadeOS with its own game engine. They have no advertising, no accounts and no purchases, and need no network.
 
-The image brings two of them, **Mines** and **Solitaire**; they are in the Games drawer of the Front Panel from the start. The other eighteen are **optional**: an office computer does not need them, and the image stays smaller without them. Install the ones you like whenever you want, and they appear in the Games drawer.
+The image brings two of them, **Mines** and **Solitaire**; they are in the Games drawer of the Front Panel from the start. The other nineteen are **optional**: an office computer does not need them, and the image stays smaller without them. Install the ones you like whenever you want, and they appear in the Games drawer.
 
 ## Installing more games
 
@@ -25,13 +25,14 @@ Removing a game works the same way: *Remove* in Software, or `sudo apt remove am
 | Games | Where they come from | Packages |
 |---|---|---|
 | Mines, Solitaire | the image | `amade-mines-game`, `amade-solitaire-game` |
+| Mahjong | Software or `amadeos-games` | `amade-mahjong-game` |
 | Paddle, Bricks, Snake, Rocks, Swarm, Maze, Blast, Jump, Hover Cab, Artillery | Software or `amadeos-games` | `amade-paddle-game`, `amade-bricks-game`, … |
 | Towers, Sands, Colony, Town | Software or `amadeos-games` | `amade-towers-game`, … |
 | Rivet, Cruise, Pinball, The Seal of the Templars | Software or `amadeos-games` | `amade-rivet-game`, `amade-cruise-game`, `amade-pinball-game`, `amade-templar-game` |
 
 ## What all games share
 
-- **Best scores and times**, ten for each game (*Game → High Scores…* in Mines and Solitaire).
+- **Best scores and times**, ten for each game (*Game → High Scores…* in Mines, Solitaire and Mahjong).
 - Every game speaks the five languages of amadeOS.
 
 The seventeen action and strategy games also share:
@@ -62,6 +63,16 @@ Find all mines on the field without stepping on one. **Left click** opens a cell
 ![Solitaire](images/49/solitaire.jpg){ align=right width="240" }
 
 Klondike, the classic patience. Build the four piles at the top right from ace to king in one suit; in the seven columns cards go down in alternating colours. **Click the stock** to turn a card, or three with *Game → Draw Three*. **Drag** cards, **double-click** to send a card home. Undo with ++ctrl+z++ as far back as you like.
+
+<div style="clear: both"></div>
+
+### Mahjong
+
+![Mahjong](images/49/mahjong.jpg){ align=right width="240" }
+
+Optional: install it in Software or with `amadeos-games`.
+
+A patience with 144 tiles stacked in layers. **Click two matching tiles** to take them off, but only **free** tiles: nothing lies on them, and their left or right side is open. Flowers match any flower, seasons any season. Clear the table to win. Every deal can be cleared. Stuck? ++h++ shows a pair (15 seconds added to your time), *Game → Shuffle* lays the tiles left in a new order that can be cleared again (60 seconds), and ++ctrl+z++ takes moves back. *Game → Layout…* (++ctrl+l++) chooses one of six layouts, from the quick *Tea House* with 72 tiles to the hard *Fortress*, and a game number to play a deal again. *View → Highlight Free Tiles* dims the blocked ones; the small numbers in the corners help if you do not read the Chinese characters. Ten best times per layout.
 
 <div style="clear: both"></div>
 
@@ -163,6 +174,7 @@ Every game has its source code in a repository of its own on GitHub. If a game m
 |---|---|---|
 | Mines | [amade-mines-game](https://github.com/amadeos-eu/amade-mines-game) | [Report a problem](https://github.com/amadeos-eu/amade-mines-game/issues) |
 | Solitaire | [amade-solitaire-game](https://github.com/amadeos-eu/amade-solitaire-game) | [Report a problem](https://github.com/amadeos-eu/amade-solitaire-game/issues) |
+| Mahjong | [amade-mahjong-game](https://github.com/amadeos-eu/amade-mahjong-game) | [Report a problem](https://github.com/amadeos-eu/amade-mahjong-game/issues) |
 | Paddle | [amade-paddle-game](https://github.com/amadeos-eu/amade-paddle-game) | [Report a problem](https://github.com/amadeos-eu/amade-paddle-game/issues) |
 | Bricks | [amade-bricks-game](https://github.com/amadeos-eu/amade-bricks-game) | [Report a problem](https://github.com/amadeos-eu/amade-bricks-game/issues) |
 | Snake | [amade-snake-game](https://github.com/amadeos-eu/amade-snake-game) | [Report a problem](https://github.com/amadeos-eu/amade-snake-game/issues) |

@@ -1,8 +1,8 @@
 # 49. Games
 
-amadeOS has **twenty-one games**, written for amadeOS with its own game engine. They have no advertising, no accounts and no purchases, and need no network.
+amadeOS has **twenty-two games**, written for amadeOS with its own game engine. They have no advertising, no accounts and no purchases, and need no network.
 
-The image brings two of them, **Mines** and **Solitaire**; they are in the Games drawer of the Front Panel from the start. The other nineteen are **optional**: an office computer does not need them, and the image stays smaller without them. Install the ones you like whenever you want, and they appear in the Games drawer.
+The image brings two of them, **Mines** and **Solitaire**; they are in the Games drawer of the Front Panel from the start. The other twenty are **optional**: an office computer does not need them, and the image stays smaller without them. Install the ones you like whenever you want, and they appear in the Games drawer.
 
 ## Installing more games
 
@@ -26,7 +26,7 @@ Removing a game works the same way: *Remove* in Software, or `sudo apt remove am
 |---|---|---|
 | Mines, Solitaire | the image | `amade-mines-game`, `amade-solitaire-game` |
 | Mahjong | Software or `amadeos-games` | `amade-mahjong-game` |
-| Paddle, Bricks, Snake, Rocks, Swarm, Maze, Blast, Jump, Hover Cab, Artillery | Software or `amadeos-games` | `amade-paddle-game`, `amade-bricks-game`, … |
+| Paddle, Bricks, Snake, Rocks, Swarm, Maze, Blast, Jump, Hover Cab, Artillery, Reef | Software or `amadeos-games` | `amade-paddle-game`, `amade-bricks-game`, … |
 | Towers, Sands, Colony, Town | Software or `amadeos-games` | `amade-towers-game`, … |
 | Rivet, Cruise, Pinball, The Seal of the Templars | Software or `amadeos-games` | `amade-rivet-game`, `amade-cruise-game`, `amade-pinball-game`, `amade-templar-game` |
 
@@ -35,7 +35,7 @@ Removing a game works the same way: *Remove* in Software, or `sudo apt remove am
 - **Best scores and times**, ten for each game (*Game → High Scores…* in Mines, Solitaire and Mahjong).
 - Every game speaks the five languages of amadeOS.
 
-The seventeen action and strategy games also share:
+The eighteen action and strategy games also share:
 
 | Key | What it does |
 |---|---|
@@ -92,6 +92,7 @@ Optional: install them in Software or with `amadeos-games`.
 | ![](images/49/jump.jpg){ width="200" } | **Jump** | Run and jump through a meadow, caves and the clouds, take the coins, land on beetles and birds, reach the red flag. Gamepads work too. |
 | ![](images/49/hovercab.jpg){ width="200" } | **Hover Cab** | Fly a cab on jets between rooftops: ++arrow-up++ lifts, the side arrows steer, ++space++ moves the gear. Land gently on the passenger's pad, fly them where they ask, and earn the fare and a tip. The passengers call out loud. Twelve shifts, from the city to an orbit station and a storm at sea. |
 | ![](images/49/artillery.jpg){ width="200" } | **Artillery** | Two to four tanks take turns on hills of breakable ground, people or the computer at three levels. ++arrow-left++ and ++arrow-right++ turn the barrel, ++arrow-up++ and ++arrow-down++ set the power, ++tab++ picks the weapon, ++space++ fires; or hold the mouse button, point and let go. Mind the wind. The last tank standing wins the round. |
+| ![](images/49/reef.jpg){ width="200" } | **Reef** | A sea serpent winds down through a coral reef towards your sub on the sea floor. Shoot it: every segment hit becomes a coral, and the serpent splits in two. Mind the crab on the sea floor, the jellyfish that leaves corals, and the ray that makes them sting. Shoot a pearl clam for a double shot. Arrow keys or a gamepad, or the sub follows the mouse; ++space++ or the left button fires. Easy, Normal and Hard keep their own best scores. |
 
 ## Strategy and building
 
@@ -188,6 +189,7 @@ Every game has its source code in a repository of its own on GitHub. If a game m
 | Rivet | [amade-rivet-game](https://github.com/amadeos-eu/amade-rivet-game) | [Report a problem](https://github.com/amadeos-eu/amade-rivet-game/issues) |
 | Cruise | [amade-cruise-game](https://github.com/amadeos-eu/amade-cruise-game) | [Report a problem](https://github.com/amadeos-eu/amade-cruise-game/issues) |
 | Pinball | [amade-pinball-game](https://github.com/amadeos-eu/amade-pinball-game) | [Report a problem](https://github.com/amadeos-eu/amade-pinball-game/issues) |
+| Reef | [amade-reef-game](https://github.com/amadeos-eu/amade-reef-game) | [Report a problem](https://github.com/amadeos-eu/amade-reef-game/issues) |
 | Towers | [amade-towers-game](https://github.com/amadeos-eu/amade-towers-game) | [Report a problem](https://github.com/amadeos-eu/amade-towers-game/issues) |
 | Sands | [amade-sands-game](https://github.com/amadeos-eu/amade-sands-game) | [Report a problem](https://github.com/amadeos-eu/amade-sands-game/issues) |
 | Colony | [amade-colony-game](https://github.com/amadeos-eu/amade-colony-game) | [Report a problem](https://github.com/amadeos-eu/amade-colony-game/issues) |
